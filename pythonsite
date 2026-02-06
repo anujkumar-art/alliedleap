@@ -1,0 +1,26 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+# Homepage
+@app.route("/")
+def home():
+    return "<h1>Welcome to Our Office Website</h1><p>This is the homepage.</p>"
+
+# About Page
+@app.route("/about")
+def about():
+    return "<h1>About Us</h1><p>We are a professional office providing services.</p>"
+
+# Services Page
+@app.route("/services")
+def services():
+    return "<h1>Our Services</h1><ul><li>Consulting</li><li>Support</li><li>Development</li></ul>"
+
+# Contact Page
+@app.route("/contact")
+def contact():
+    return "<h1>Contact Us</h1><p>Email: info@office.com<br>Phone: +91-9876543210</p>"
+
+if __name__ == "__main__":
+    app.run(debug=True)
